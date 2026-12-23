@@ -49,6 +49,8 @@ En büyük değişimi gösteren 5 artan ve 5 azalan gen:
 
 Prob seti ve kat değişimi bilgisi: [`sonuclar/Top10_gen_GSE19804_v1.md`](sonuclar/Top10_gen_GSE19804_v1.md)
 
+Grafikler ve sonuçların yorumu için: [proje sunumu (PDF)](sunum/Sunum_Grup7.pdf)
+
 ## Nasıl çalıştırılır?
 
 Notebook'lar Google Colab için yazıldı ve sırayla çalıştırılmalı, çünkü her biri öncekinin çıktısını kullanır.
