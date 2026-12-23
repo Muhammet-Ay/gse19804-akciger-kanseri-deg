@@ -120,13 +120,13 @@ Notebook'lar Google Colab için yazıldı ve sırayla çalıştırılmalı, çü
 
 `02_Kod/adim*.py` dosyaları aynı kodun düz metin halidir. Colab'a özel komutlar içerdikleri için doğrudan `python` ile çalışmazlar.
 
-## Ekip ve görev dağılımı
+## Katkılar
 
 | Kişi | Yaptıkları |
 |---|---|
-| **Muhammet Ay** | Veri indirme ve kalite kontrolü, PCA, diferansiyel ekspresyon analizi (Python/Colab), grafikler ve yorumları, Top 10 gen tablosu, GEO2R ile karşılaştırma |
-| **Ram Ismail** | Top 10 genin literatür taraması ve biyolojik yorumu, STRING analizi ve yorumu |
-| **Gulbay Nartazhiyev** | Akciğer kanseri ve veri seti bölümü, sunum şablonu ve tasarımı, rapor iskeleti, giriş ve sonuç anlatımı |
+| [**Muhammet Ay**](https://github.com/Muhammet-Ay) | Veri indirme ve kalite kontrolü, PCA, diferansiyel ekspresyon analizi (Python/Colab), grafikler ve yorumları, Top 10 gen tablosu, GEO2R ile karşılaştırma |
+| [**Ram Ismail**](https://github.com/Ramismaill) | Top 10 genin literatür taraması ve biyolojik yorumu, STRING analizi ve yorumu |
+| [**Gulbay Nartazhiyev**](https://github.com/Gulbay03) | Akciğer kanseri ve veri seti bölümü, sunum şablonu ve tasarımı, rapor iskeleti, giriş ve sonuç anlatımı |
 
 ## Sınırlar
 
