@@ -2,6 +2,15 @@
 
 Akciğer tümörü ile aynı hastanın komşu normal dokusunu karşılaştırarak **hangi genlerin tümörde arttığını veya azaldığını** bulan bir mikroarray analizi. FET407 Biyoinformatiğe Giriş dersinin final projesi olarak Python ve Google Colab ile hazırlandı.
 
+## Klasörler
+
+| Klasör | İçerik |
+|---|---|
+| [`01_Veri`](01_Veri/GSE19804) | Örnek bilgileri ve prob–gen eşleştirmesi |
+| [`02_Kod`](02_Kod) | Colab notebook'ları ve Python kodları |
+| [`03_Sonuclar`](03_Sonuclar) | Grafikler, tablolar ve STRING çıktıları |
+| [`06_Sunum`](06_Sunum) | Proje sunumu (PDF) |
+
 ## Veri
 
 | | |
@@ -11,7 +20,7 @@ Akciğer tümörü ile aynı hastanın komşu normal dokusunu karşılaştırara
 | Kaynak makale | Lu ve ark., 2010 ([PMID 20802022](https://pubmed.ncbi.nlm.nih.gov/20802022/)) |
 | Platform | GPL570 (Affymetrix), 54.675 prob seti |
 
-Ham veri bu depoda yok. İlk notebook veriyi GEO'dan kendisi indirir.
+Büyük veri dosyaları (ham SOFT dosyası ve ekspresyon matrisi, her biri yaklaşık 50 MB) bu depoda yok. İlk notebook veriyi GEO'dan indirip bunları üretir.
 
 ## Yöntem
 
@@ -23,7 +32,7 @@ Ham veri bu depoda yok. İlk notebook veriyi GEO'dan kendisi indirir.
 
 Anlamlılık eşiği: **düzeltilmiş p < 0,05 ve |log2FC| ≥ 1**. log2FC = Tümör − Normal, yani pozitif değer tümörde artış demektir.
 
-limma'nın moderated t-testi R yerine Python'da yazıldı ([`kod/limma_py.py`](kod/limma_py.py)).
+limma'nın moderated t-testi R yerine Python'da yazıldı ([`02_Kod/limma_py.py`](02_Kod/limma_py.py)).
 
 ## Sonuçlar
 
@@ -47,9 +56,31 @@ En büyük değişimi gösteren 5 artan ve 5 azalan gen:
 | FABP4 | −3,75 | 7,56e-19 | Azalmış |
 | SLC6A4 | −3,59 | 4,85e-17 | Azalmış |
 
-Prob seti ve kat değişimi bilgisi: [`sonuclar/Top10_gen_GSE19804_v1.md`](sonuclar/Top10_gen_GSE19804_v1.md)
+Prob seti ve kat değişimi bilgisi: [`03_Sonuclar/tablolar/GSE19804/Top10_gen_GSE19804_v1.md`](03_Sonuclar/tablolar/GSE19804/Top10_gen_GSE19804_v1.md)
 
-Grafikler ve sonuçların yorumu için: [proje sunumu (PDF)](sunum/Sunum_Grup7.pdf)
+### Grafikler
+
+**PCA:** tümör ve normal örnekler PC1 ekseninde büyük ölçüde ayrışıyor.
+
+![PCA grafiği](03_Sonuclar/grafikler/GSE19804/Sekil_PCA_v1.png)
+
+**Volcano plot:** kırmızı genler tümörde artmış, mavi genler azalmış.
+
+![Volcano plot](03_Sonuclar/grafikler/GSE19804/Sekil_Volcano_v2.png)
+
+**Heatmap:** en önemli 50 genin 120 örnekteki ekspresyonu.
+
+![Heatmap](03_Sonuclar/grafikler/GSE19804/Sekil_Heatmap_v2.png)
+
+**STRING:** en önemli 10 genin protein etkileşim ağı.
+
+![STRING ağı](03_Sonuclar/STRING/Sekil6_1_STRING_10gen_v1.png)
+
+### Tablolar
+
+[`03_Sonuclar/tablolar/GSE19804`](03_Sonuclar/tablolar/GSE19804) klasöründe tüm genlerin sonuçları, yalnızca anlamlı genler, Top 10 ve GEO2R çıktısı (`GSE19804.top.table.tsv`) var. GEO2R tablosunda log2FC'nin yönü terstir (Normal − Tümör).
+
+Sonuçların yorumu için: [proje sunumu (PDF)](06_Sunum/Sunum_Grup7.pdf)
 
 ## Nasıl çalıştırılır?
 
@@ -60,11 +91,13 @@ Notebook'lar Google Colab için yazıldı ve sırayla çalıştırılmalı, çü
 
 | Sıra | Notebook | Ne yapar? |
 |---|---|---|
-| 1 | [`Adim1_2_Veri_QC_v4.ipynb`](kod/Adim1_2_Veri_QC_v4.ipynb) | Veriyi indirir, kalite kontrolü yapar |
-| 2 | [`Adim3_4_PCA_DEG_v1.ipynb`](kod/Adim3_4_PCA_DEG_v1.ipynb) | PCA ve diferansiyel ekspresyon |
-| 3 | [`Adim5_7_Volcano_Heatmap_v2.ipynb`](kod/Adim5_7_Volcano_Heatmap_v2.ipynb) | Volcano plot ve heatmap |
+| 1 | [`Adim1_2_Veri_QC_v4.ipynb`](02_Kod/Adim1_2_Veri_QC_v4.ipynb) | Veriyi indirir, kalite kontrolü yapar |
+| 2 | [`Adim3_4_PCA_DEG_v1.ipynb`](02_Kod/Adim3_4_PCA_DEG_v1.ipynb) | PCA ve diferansiyel ekspresyon |
+| 3 | [`Adim5_7_Volcano_Heatmap_v2.ipynb`](02_Kod/Adim5_7_Volcano_Heatmap_v2.ipynb) | Volcano plot ve heatmap |
 
-`kod/adim*.py` dosyaları aynı kodun düz metin halidir. Colab'a özel komutlar içerdikleri için doğrudan `python` ile çalışmazlar.
+`02_Kod` içindeki `Adim1_2_Veri_QC_v2` ve `Adim5_7_Volcano_Heatmap_v1` eski sürümlerdir; çalıştırılmış çıktılarını göstermek için duruyorlar.
+
+`02_Kod/adim*.py` dosyaları aynı kodun düz metin halidir. Colab'a özel komutlar içerdikleri için doğrudan `python` ile çalışmazlar.
 
 ## Sınırlar
 

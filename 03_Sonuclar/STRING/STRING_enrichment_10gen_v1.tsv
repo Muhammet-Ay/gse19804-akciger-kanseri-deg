@@ -1,0 +1,12 @@
+kategori	terim_id	aciklama	gen_sayisi	arka_plan_gen	p_value	FDR	genler
+COMPARTMENTS (GO CC)	GOCC:0005576	Extracellular region	7	1948	8.39e-06	0.0145	FABP4,SLC6A4,WIF1,SPINK1,COL10A1,AGER,SPP1
+COMPARTMENTS (GO CC)	GOCC:0098644	Complex of collagen trimers	2	21	4.85e-05	0.0419	COL10A1,COL11A1
+PMID	PMID:34616430	(2021) Gene Targets Network Analysis for the Revealing and Guidance of Molecular Driving Mechanism of Lung Cancer	7	102	9.59e-15	5.83e-08	GPM6A,WIF1,SPINK1,COL10A1,COL11A1,AGER,HS6ST2
+PMID	PMID:31698633	(2019) The identification of key biomarkers in patients with lung adenocarcinoma based on bioinformatics	5	27	8.20e-13	2.49e-06	FABP4,WIF1,SPINK1,COL11A1,AGER
+PMID	PMID:31681566	(2019) Integrated Network Analysis Reveals FOXM1 and MYBL2 as Key Regulators of Cell Proliferation in NSCLC	6	108	4.87e-12	9.87e-06	FABP4,GPM6A,COL10A1,COL11A1,AGER,HS6ST2
+PMID	PMID:34671675	(2021) Identification of Significant Genes in Lung Cancer of Nonsmoking Women via Bioinformatics Analysis	5	46	1.39e-11	2.11e-05	SPINK1,COL10A1,COL11A1,SPP1,HS6ST2
+PMID	PMID:19949890	(2010) Secreted phosphoprotein 1 upstream invasive network construction and analysis of lung adenocarcinoma	4	24	3.54e-10	3.60e-04	SPINK1,COL10A1,COL11A1,SPP1
+PMID	PMID:36067196	(2022) A feature selection-based framework to identify biomarkers for cancer diagnosis: lung adenocarcinoma	4	36	1.96e-09	1.30e-03	FABP4,SLC6A4,GPM6A,AGER
+PMID	PMID:29360819	(2018) A core matrisome gene signature predicts cancer outcome	3	10	1.13e-08	6.90e-03	COL10A1,COL11A1,SPP1
+PMID	PMID:30453959	(2018) Genomic analyses based on pulmonary adenocarcinoma in situ reveal early lung cancer signature	3	17	6.38e-08	2.16e-02	FABP4,AGER,HS6ST2
+PMID	PMID:30556321	(2019) Identification of genes associated with cancer progression and prognosis in lung adenocarcinoma (Oncomine/TCGA)	3	22	1.44e-07	3.66e-02	GPM6A,COL11A1,AGER

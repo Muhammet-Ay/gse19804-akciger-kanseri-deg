@@ -1,8 +1,6 @@
-# Ham ve işlenmiş veri depoya konmaz; notebook'lar GEO'dan indirir
-01_Veri/
-*.soft
+# Büyük veri dosyaları depoya konmaz; ilk notebook GEO'dan indirip üretir
 *.soft.gz
-*.csv
+*_expr_log2_norm.csv
 
 # Python / Jupyter
 __pycache__/
