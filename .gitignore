@@ -1,0 +1,12 @@
+# Ham ve işlenmiş veri depoya konmaz; notebook'lar GEO'dan indirir
+01_Veri/
+*.soft
+*.soft.gz
+*.csv
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# Gizli bilgiler
+.env
