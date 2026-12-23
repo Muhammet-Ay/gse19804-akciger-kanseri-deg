@@ -2,6 +2,12 @@
 
 Akciğer tümörü ile aynı hastanın komşu normal dokusunu karşılaştırarak **hangi genlerin tümörde arttığını veya azaldığını** bulan bir mikroarray analizi. FET407 Biyoinformatiğe Giriş dersinin final projesi olarak Python ve Google Colab ile hazırlandı.
 
+## Araştırma sorusu
+
+Aynı hastanın tümöründe hangi genlerin ifade düzeyi, komşu akciğer dokusuna göre değişiyor?
+
+Adenokarsinom, küçük hücreli dışı akciğer kanserinin (NSCLC) bir alt tipidir. Sigara başlıca risk faktörüdür, ancak sigaranın yaygın olduğu ülkelerde akciğer kanseri vakalarının yaklaşık %10–20'si hiç sigara içmemiş kişilerde görülür ([NCI](https://www.cancer.gov/types/lung/hp/lung-prevention-pdq)). Bu veri seti de hiç sigara içmemiş kadınlardan oluşuyor.
+
 ## Klasörler
 
 | Klasör | İçerik |
@@ -16,7 +22,8 @@ Akciğer tümörü ile aynı hastanın komşu normal dokusunu karşılaştırara
 | | |
 |---|---|
 | Veri seti | [GSE19804](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE19804) (NCBI GEO) |
-| Örnekler | Tayvan'dan sigara içmeyen 60 kadın hasta: 60 tümör + 60 komşu normal doku (60 tümörün 56'sı adenokarsinom) |
+| Örnekler | Tayvan'dan hiç sigara içmemiş 60 kadın hasta: 60 tümör + 60 komşu normal doku |
+| Tümör tipleri | 56 adenokarsinom, 3 bronkioloalveoler karsinom, 1 skuamöz hücreli karsinom |
 | Kaynak makale | Lu ve ark., 2010 ([PMID 20802022](https://pubmed.ncbi.nlm.nih.gov/20802022/)) |
 | Platform | GPL570 (Affymetrix), 54.675 prob seti |
 
@@ -57,6 +64,20 @@ En büyük değişimi gösteren 5 artan ve 5 azalan gen:
 | SLC6A4 | −3,59 | 4,85e-17 | Azalmış |
 
 Prob seti ve kat değişimi bilgisi: [`03_Sonuclar/tablolar/GSE19804/Top10_gen_GSE19804_v1.md`](03_Sonuclar/tablolar/GSE19804/Top10_gen_GSE19804_v1.md)
+
+### Genler ne anlatıyor?
+
+- **Tümör çevresi yeniden şekilleniyor:** artan genlerden COL10A1, COL11A1 ve SPP1 hücre dışı matrisle (hücreleri çevreleyen destek dokusu) ilişkilidir ([PMID 33324550](https://pubmed.ncbi.nlm.nih.gov/33324550/), [PMID 27373316](https://pubmed.ncbi.nlm.nih.gov/27373316/), [PMID 27578008](https://pubmed.ncbi.nlm.nih.gov/27578008/)).
+- **Normal akciğer dokusunun izi azalıyor:** AGER, FABP4 ve SLC6A4 sağlıklı akciğer dokusunda yüksek ifade edilir. Tümör bu dokunun yerini aldığı için düzeyleri düşmüş olabilir.
+- **Tümörü frenleyen sinyaller azalıyor:** WIF1, akciğer kanserinde sık susturulan bir Wnt yolu frenleyicisidir ([PMID 15256437](https://pubmed.ncbi.nlm.nih.gov/15256437/)). GPM6A'nın da akciğer adenokarsinomunun ilerlemesini baskıladığı bildirilmiştir ([PMID 36405247](https://pubmed.ncbi.nlm.nih.gov/36405247/)).
+
+### STRING: protein etkileşimleri
+
+En önemli 10 gen STRING v12.5'e girildi (*Homo sapiens*, en düşük skor 0,400).
+
+- Ağda 10 düğüm ve 3 etkileşim var: COL10A1–COL11A1 (skor 0,809), COL10A1–SPP1 (0,537) ve FABP4–SPP1 (0,503).
+- Ağ seyrek, ama etkileşim sayısı rastgele seçilen proteinlerde beklenenden fazla (PPI enrichment p = 0,0092).
+- "Extracellular region" terimi zenginleşmiş (7 gen, FDR = 0,0145). Bu, hücre dışı matris bulgusunu destekliyor.
 
 ### Grafikler
 
@@ -101,5 +122,16 @@ Notebook'lar Google Colab için yazıldı ve sırayla çalıştırılmalı, çü
 
 ## Sınırlar
 
-- Sonuçlar tek bir veri setine dayanır ve başka hastalardan oluşan bir veri setiyle doğrulanmamıştır; GEO2R karşılaştırması aynı örnekleri kullanır.
+- Komşu "normal" doku kanser hastasından alındığı için tümörden etkilenmiş olabilir.
+- Doku örnekleri birçok hücre tipi içerir. Değişimin hücre oranlarından mı, hücre içindeki gen ifadesinden mi geldiği ayırt edilemiyor.
+- Çalışma Tayvan'da hiç sigara içmemiş kadınlarla sınırlı, başka gruplara genellenemeyebilir.
+- Sonuçlar başka hastalardan oluşan bir veri setiyle doğrulanmadı. GEO2R karşılaştırması aynı örnekleri kullanır.
+- Mikroarray mRNA düzeyini ölçer, protein miktarını ölçmez.
+- STRING analizi yalnızca 10 genle yapıldığı için gücü düşük, etkileşimlerin bir kısmı da metin madenciliğine dayanıyor.
 - Bu çalışma eğitim amaçlıdır, klinik karar için kullanılamaz.
+
+## Kaynaklar
+
+1. Lu TP, ve ark. (2010). *Cancer Epidemiol Biomarkers Prev.* [PMID 20802022](https://pubmed.ncbi.nlm.nih.gov/20802022/) (GSE19804 veri seti)
+2. Smyth GK (2004). *Stat Appl Genet Mol Biol.* [PMID 16646809](https://pubmed.ncbi.nlm.nih.gov/16646809/) (limma yöntemi)
+3. Szklarczyk D, ve ark. (2025). *Nucleic Acids Res.* [PMID 39558183](https://pubmed.ncbi.nlm.nih.gov/39558183/) (STRING)
