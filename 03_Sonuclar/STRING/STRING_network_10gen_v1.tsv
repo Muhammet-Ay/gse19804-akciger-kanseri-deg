@@ -1,0 +1,4 @@
+gen_A	gen_B	combined_score	coexpression	database	textmining
+COL10A1	COL11A1	0.809	0.614	0.400	0.200
+COL10A1	SPP1	0.537	0.086	0	0.515
+FABP4	SPP1	0.503	0.066	0	0.490

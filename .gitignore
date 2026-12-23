@@ -1,0 +1,10 @@
+# Büyük veri dosyaları depoya konmaz; ilk notebook GEO'dan indirip üretir
+*.soft.gz
+*_expr_log2_norm.csv
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# Gizli bilgiler
+.env
