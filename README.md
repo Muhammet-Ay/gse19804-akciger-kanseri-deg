@@ -97,6 +97,8 @@ En önemli 10 gen STRING v12.5'e girildi (*Homo sapiens*, en düşük skor 0,400
 
 ![STRING ağı](03_Sonuclar/STRING/Sekil6_1_STRING_10gen_v1.png)
 
+Diğer grafikler (UMAP, MA plot, Venn, adj. p histogramı, Q-Q plot, mean-variance): [`03_Sonuclar/grafikler/GSE19804`](03_Sonuclar/grafikler/GSE19804)
+
 ### Tablolar
 
 [`03_Sonuclar/tablolar/GSE19804`](03_Sonuclar/tablolar/GSE19804) klasöründe tüm genlerin sonuçları, yalnızca anlamlı genler, Top 10 ve GEO2R çıktısı (`GSE19804.top.table.tsv`) var. GEO2R tablosunda log2FC'nin yönü terstir (Normal − Tümör).
@@ -115,6 +117,7 @@ Notebook'lar Google Colab için yazıldı ve sırayla çalıştırılmalı, çü
 | 1 | [`Adim1_2_Veri_QC_v4.ipynb`](02_Kod/Adim1_2_Veri_QC_v4.ipynb) | Veriyi indirir, kalite kontrolü yapar |
 | 2 | [`Adim3_4_PCA_DEG_v1.ipynb`](02_Kod/Adim3_4_PCA_DEG_v1.ipynb) | PCA ve diferansiyel ekspresyon |
 | 3 | [`Adim5_7_Volcano_Heatmap_v2.ipynb`](02_Kod/Adim5_7_Volcano_Heatmap_v2.ipynb) | Volcano plot ve heatmap |
+| 4 | [`Adim8_GEO2R_Grafikleri_v1.ipynb`](02_Kod/Adim8_GEO2R_Grafikleri_v1.ipynb) | UMAP, MA plot, Venn, adj. p histogramı, Q-Q plot, mean-variance |
 
 `02_Kod` içindeki `Adim1_2_Veri_QC_v2` ve `Adim5_7_Volcano_Heatmap_v1` eski sürümlerdir; çalıştırılmış çıktılarını göstermek için duruyorlar.
 
